@@ -1,0 +1,58 @@
+NETWORK TOPOLOGY DIAGRAM - La Hacienda Network
+=====================================================
+
+Internet
+   |
+   |
+┌──▼──┐ 192.168.1.1
+│ GW  │ Primary Router/Gateway
+│ RTR │ MAC: 58:96:71:f3:94:f5
+└──┬──┘ (DHCP Server, DNS Server)
+   │    Domain: mynetworksettings.com
+   │
+   │ Ethernet Switch/Hub (inferred)
+   │
+   ├─── 192.168.1.2     ┌─────────────┐
+   │    Secondary Router│  Router #2  │
+   │    MAC: 98:da:c4:f2│ (CR200A or  │
+   │                    │  Archer A6) │
+   │                    └─────────────┘
+   │
+   ├─── 192.168.1.21    ┌─────────────┐
+   │    LaHaciendaM1    │   Mac Pro   │
+   │    MAC: 14:98:77:43│ (This host) │
+   │                    └─────────────┘
+   │
+   ├─── 192.168.1.22    ┌─────────────┐
+   │    LaHaciendaMini  │  Mac Mini   │
+   │    MAC: 40:6c:8f:5 │             │
+   │                    └─────────────┘
+   │
+   ├─── 192.168.1.174   ┌─────────────┐
+   │    LaHaciendaNAS   │     NAS     │
+   │    MAC: 78:72:64:41│   Server    │
+   │                    └─────────────┘
+   │
+   └─── Unknown Devices:
+        192.168.1.158 (MAC: 34:98:7a:7e:56:54)
+        192.168.1.165 (MAC: 0c:ee:99:08:b3:fd)
+        192.168.1.168 (MAC: 0c:ee:99:d4:3b:c3)
+        192.168.1.173 (MAC: 18:93:d7:d9:61:40)
+        192.168.1.175 (MAC: 0a:28:25:bf:5c:71)
+        192.168.1.176 (MAC: a8:20:66:11:92:e7)
+        192.168.1.177 (MAC: de:bd:19:10:15:23)
+        192.168.1.178 (MAC: 04:5d:4b:6e:6a:18)
+        192.168.1.179 (MAC: cc:6e:a4:e7:6a:0a)
+
+NETWORK DETAILS:
+- Subnet: 192.168.1.0/24
+- Gateway: 192.168.1.1
+- DNS: 192.168.1.1
+- DHCP: Provided by 192.168.1.1
+
+CONNECTIVITY STATUS:
+✅ LaHaciendaM1 (192.168.1.21) - Online
+✅ LaHaciendaMini (192.168.1.22) - Online, SMB needs auth
+✅ LaHaciendaNAS (192.168.1.174) - Online, SMB needs auth
+❓ Secondary Router (192.168.1.2) - Online, web interface available
+❓ Unknown devices - Present in ARP table, need identification
