@@ -25,8 +25,10 @@ Common commands
 
 Notes
 - No build system or unit test framework is present in this repository; verification is done via the provided shell scripts and ad-hoc checks above.
+- Cross-platform: the scripts run on both macOS and Linux. They auto-detect the primary interface (the one carrying the default route) instead of hardcoding en0, and use a portable ping timeout (macOS `ping -W` is milliseconds, Linux `ping -W` is seconds), so probes to unreachable hosts fail fast instead of hanging.
+- Cloud Agent environment: `.cursor/environment.json` provisions the toolchain (shellcheck, shfmt, iproute2, net-tools, iputils-ping, dnsutils, curl, coreutils) and marks the scripts executable. Note that a sandboxed VM has no home LAN, so pre-config/validate scripts will report the 192.168.x hosts as unreachable — that is expected outside the real network.
 - macOS specifics:
-  - Scripts assume interface en0 and use ifconfig, netstat, arp, curl, nslookup.
+  - Scripts use ifconfig, netstat, arp, curl, nslookup (all standard on macOS).
   - validate-network.sh uses timeout for TCP port checks; on macOS you may need coreutils (brew install coreutils) and use gtimeout if timeout is unavailable.
 - Editing preference: Use Cursor for editing files and comparing diffs.
 
