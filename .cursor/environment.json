@@ -1,0 +1,4 @@
+{
+  "name": "Network Optimization",
+  "install": "sudo apt-get update -y && sudo apt-get install -y --no-install-recommends shellcheck shfmt iproute2 net-tools iputils-ping dnsutils curl coreutils && chmod +x scripts/*.sh"
+}
